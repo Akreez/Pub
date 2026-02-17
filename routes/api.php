@@ -10,10 +10,21 @@ use App\Http\Controllers\api\TypeController;
 use App\Http\Controllers\api\UserController;
 use App\Http\Controllers\api\AdminController;
 use App\Http\Controllers\api\ProfileController;
+use App\Http\Controllers\api\ReserveController;
+use App\Models\User;
 
 //User
+Route::post("/reserve", [ReserveController::class, "reserveTable"]);
 Route::post( "/register", [ UserController::class, "register" ]);
 Route::post( "/login", [ UserController::class, "login" ]);
+Route::get("/verify_email/{id}/{hash}",function(Request $request, $id, $hash){
+    $user = User::findOrFail($request->id);
+    if($user->hasVerifiedEmail()){
+        return response()->json(["message"=>"Nem jó a megerősítés!"]);
+    }
+    $user->markEmailAsVerified();
+    return response()->json(["message"=>"Sikeres megerősítés!"]);
+})->name("verification.verify")->middleware("signed");
 
 Route::middleware([ "auth:sanctum" ])->group( function() {
     
@@ -56,6 +67,7 @@ Route::middleware([ "auth:sanctum" ])->group( function() {
                 Route::delete( "/deletetype/{type}", [ TypeController::class, "destroy" ]);
             });
     });
+    
 });
 
 

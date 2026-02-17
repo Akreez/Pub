@@ -19,6 +19,6 @@ class SendMissModelEmail {
      */
     public function handle( MissModelEvent $event ): void {
         
-        Mail::to( "laravelfejlesztes@gmail.com" )->send( new InvalidModelMail( $event->logData ));
+        Mail::to( "dev.kovesdiakos@gmail.com" )->send( new InvalidModelMail( $event->logData ));
     }
 }
